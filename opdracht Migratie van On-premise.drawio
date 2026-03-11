@@ -1,0 +1,111 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.5.2 Chrome/142.0.7444.265 Electron/39.6.1 Safari/537.36" version="29.5.2">
+  <diagram name="Ecommerce Hub-Spoke Architecture" id="0">
+    <mxGraphModel dx="1733" dy="2200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hPNN8z7qqntZhAa1ERsM-6" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;fillColor=#fad7ac;strokeColor=#b46504;" value="" vertex="1">
+          <mxGeometry height="1540" width="1540" x="10" y="-60" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="620" width="430" x="880" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="" vertex="1">
+          <mxGeometry height="120" width="300" x="330" y="207.5" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="Spoke 2 - Data&#xa;Azure SQL Database" vertex="1">
+          <mxGeometry height="120" width="300" x="330" y="439.65" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="Internet&#xa;Users" vertex="1">
+          <mxGeometry height="80" width="120" x="50" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="waf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;" value="" vertex="1">
+          <mxGeometry height="130" width="320" x="310" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="internet" style="endArrow=block;strokeWidth=2;" target="waf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="waf" style="endArrow=block;strokeWidth=2;" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="app" style="endArrow=block;strokeWidth=2;dashed=1;dashPattern=8 8;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-16" connectable="0" parent="e3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Peering" vertex="1">
+          <mxGeometry relative="1" x="-0.2694" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="db" style="endArrow=block;strokeWidth=2;rounded=0;curved=1;dashed=1;dashPattern=8 4 1 4;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="app" style="endArrow=block;dashed=1;strokeWidth=2;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-1" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/networking/Web_Application_Firewall_Policies_WAF.svg;" value="WAF" vertex="1">
+          <mxGeometry height="68" width="68" x="360" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-2" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Users.svg;" value="" vertex="1">
+          <mxGeometry height="70" width="64" x="78" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-3" parent="1" style="image;sketch=0;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/mscae/Azure_Firewall.svg;" value="Firewall" vertex="1">
+          <mxGeometry height="66" width="66" x="924" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="hPNN8z7qqntZhAa1ERsM-4" edge="1" parent="1" source="hVnacKFtGrlmlAnlS2G8-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hVnacKFtGrlmlAnlS2G8-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-4" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/networking/Bastions.svg;" value="bastion" vertex="1">
+          <mxGeometry height="68" width="57.99999999999999" x="1053" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-5" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/other/Azure_Monitor_Dashboard.svg;" value="monitoring" vertex="1">
+          <mxGeometry height="63.2" width="68" x="1061" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="hPNN8z7qqntZhAa1ERsM-3" edge="1" parent="1" source="hVnacKFtGrlmlAnlS2G8-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hVnacKFtGrlmlAnlS2G8-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-6" parent="1" style="html=1;strokeWidth=1;shadow=0;dashed=0;shape=mxgraph.ios7.misc.vpn;fillColor=#007AFF;strokeColor=none;buttonText=;strokeColor2=#222222;fontColor=#222222;fontSize=8;verticalLabelPosition=bottom;verticalAlign=top;align=center;sketch=0;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;vpn gateway&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="50" x="1061" y="510.6" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-7" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;HUB VNetl&lt;br&gt;&lt;br&gt;&lt;/font&gt;&lt;div&gt;&lt;br style=&quot;font-size: 14px;&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="900" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-8" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/identity/Entra_Managed_Identities.svg;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Entra ID&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60.440000000000005" width="68" x="1053" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Peering" vertex="1">
+          <mxGeometry height="30" width="60" x="670" y="430.35" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-10" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/general/Subscriptions.svg;" value="" vertex="1">
+          <mxGeometry height="51" width="31.61" x="1270" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-11" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.sql_database;" value="" vertex="1">
+          <mxGeometry height="50" width="37.5" x="376" y="474.65" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-12" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.virtual_network;pointerEvents=1;" value="Vnet3" vertex="1">
+          <mxGeometry height="27.500000000000004" width="50" x="320" y="430.35" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-13" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.virtual_network;pointerEvents=1;" value="Vnet2" vertex="1">
+          <mxGeometry height="27.500000000000004" width="50" x="310" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-14" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.virtual_network;pointerEvents=1;" value="Vnet1" vertex="1">
+          <mxGeometry height="27.500000000000004" width="50" x="290" y="8.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-15" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/compute/App_Services.svg;" value="app service" vertex="1">
+          <mxGeometry height="64" width="64" x="370" y="227.5" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-17" parent="1" style="verticalLabelPosition=bottom;html=1;verticalAlign=top;align=center;strokeColor=none;fillColor=#00BEF2;shape=mxgraph.azure.virtual_network;pointerEvents=1;" value="" vertex="1">
+          <mxGeometry height="27.500000000000004" width="50" x="907" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hVnacKFtGrlmlAnlS2G8-18" edge="1" parent="1" source="hVnacKFtGrlmlAnlS2G8-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.481;entryY=0.996;entryDx=0;entryDy=0;entryPerimeter=0;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hPNN8z7qqntZhAa1ERsM-2" edge="1" parent="1" source="hPNN8z7qqntZhAa1ERsM-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="hVnacKFtGrlmlAnlS2G8-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hPNN8z7qqntZhAa1ERsM-1" parent="1" style="image;aspect=fixed;html=1;points=[];align=center;fontSize=12;image=img/lib/azure2/azure_stack/User_Subscriptions.svg;" value="" vertex="1">
+          <mxGeometry height="66" width="68" x="880" y="860" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
